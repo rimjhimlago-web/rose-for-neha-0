@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You, Neha 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Playfair Display', serif;
+  background:linear-gradient(135deg,#ff5f9e,#ff9aa2);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:6vh 6vw;
+}
+.show{display:block;}
+
+h1{
+  font-size:7vw;
+  margin-bottom:4vh;
+}
+h2{
+  font-size:6vw;
+  margin-bottom:3vh;
+}
+p{
+  font-size:4.8vw;
+  line-height:1.6;
+}
+
+button{
+  padding:14px 32px;
+  font-size:5vw;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  margin:10px;
+}
+#yes{background:#00e676;}
+#no{
+  background:#ff1744;
+  position:absolute;
+}
+
+.next{
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  margin-top:4vh;
+}
+
+.rose{
+  position:fixed;
+  top:-40px;
+  font-size:6vw;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+.from{
+  margin-top:4vh;
+  font-size:4vw;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<div id="p0" class="page show">
+  <h1>🌹 Neha, do you accept this rose?</h1>
+  <button id="yes" onclick="openPages()">YES</button>
+  <button id="no" onmouseover="runAway()">NO</button>
+</div>
+
+<script>
+function runAway(){
+  const no=document.getElementById("no");
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*70+"vh";
+}
+</script>
+
+<script>
+const texts = [
+`You entered my thoughts quietly.
+Your presence feels calm.
+You bring peace naturally.
+Your smile feels genuine.
+Your name feels warm.`,
+
+`Some people feel effortless.
+You feel like that.
+Your silence feels mature.
+Your thoughts feel deep.
+I admire that.`,
+
+`You make moments softer.
+You make feelings steady.
+You bring balance.
+You feel sincere.
+You feel real.`,
+
+`There is honesty in you.
+There is grace in you.
+You feel composed.
+You feel kind.
+You feel rare.`,
+
+`You don’t try hard.
+Yet you stand out.
+You feel different.
+You feel meaningful.
+You feel special.`
+];
+
+function openPages(){
+  p0.classList.remove("show");
+
+  for(let i=1;i<=20;i++){
+    let d=document.createElement("div");
+    d.className="page";
+    d.id="p"+i;
+    d.innerHTML=`
+      <h2>For you, Neha 🌹</h2>
+      <p>${texts[i%texts.length].replaceAll("\n","<br>")}</p>
+      ${i<20?'<button class="next" onclick="next('+i+')">Next ➜</button>':'<div class="from">— from Daksh</div>'}
+    `;
+    document.body.appendChild(d);
+  }
+  document.getElementById("p1").classList.add("show");
+  roseRain();
+}
+
+function next(i){
+  document.getElementById("p"+i).classList.remove("show");
+  document.getElementById("p"+(i+1)).classList.add("show");
+}
+
+function roseRain(){
+  setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),6000);
+  },350);
+}
+</script>
+
+</body>
+</html>
